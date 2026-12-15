@@ -5,12 +5,12 @@
 <h1 align="center">Lucie</h1>
 
 <p align="center">
-  An API client for macOS. Your requests, environments and history stay in one file on your Mac,<br>
+  A desktop API client for macOS, Windows and Linux. Your requests, environments and history stay in one file on your computer,<br>
   with no account and no sync.
 </p>
 
 <p align="center">
-  <a href="https://github.com/phanvanquyen/lucie/releases/latest"><strong>Download for macOS</strong></a>
+  <a href="https://github.com/phanvanquyen/lucie/releases/latest"><strong>Download</strong></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://phanvanquyen.github.io/lucie/">Website</a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
@@ -28,15 +28,19 @@
 
 ## Install
 
-1. Download the `.dmg` from the [latest release](https://github.com/phanvanquyen/lucie/releases/latest). It needs macOS 13 or later and runs on Apple silicon and Intel.
-2. Open it and drag Lucie into Applications.
-3. Open Lucie from Applications.
+Get the file for your system from the [latest release](https://github.com/phanvanquyen/lucie/releases/latest), or let the [website](https://phanvanquyen.github.io/lucie/) pick it for you.
 
-Lucie is not yet notarised by Apple, so macOS may say it cannot verify the app on first launch. Open System Settings, go to Privacy & Security, scroll to the message about Lucie and choose Open Anyway. Or run this once in Terminal:
+| System | File | Notes |
+|---|---|---|
+| macOS 13 or later | `.dmg` | Apple silicon and Intel. Drag Lucie into Applications. |
+| Windows 10 or later, 64-bit | `-setup.exe` | Installs for your user only. |
+| Debian, Ubuntu | `.deb` | `sudo apt install ./Lucie_*_amd64.deb` |
+| Fedora, openSUSE | `.rpm` | `sudo rpm -i Lucie-*.x86_64.rpm` |
 
-```bash
-xattr -dr com.apple.quarantine /Applications/Lucie.app
-```
+Lucie is not yet notarised by Apple or code-signed for Windows, so both systems warn on first launch.
+
+- macOS: open System Settings, go to Privacy & Security, scroll to the message about Lucie and choose Open Anyway. Or run `xattr -dr com.apple.quarantine /Applications/Lucie.app` once in Terminal.
+- Windows: on "Windows protected your PC", choose More info, then Run anyway.
 
 ## The icon
 

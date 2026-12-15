@@ -212,7 +212,6 @@
       <ol>
         <li>Debian and Ubuntu: <code>sudo apt install ./Lucie_*_amd64.deb</code></li>
         <li>Fedora and openSUSE: <code>sudo rpm -i Lucie-*.x86_64.rpm</code></li>
-        <li>Anything else: <code>chmod +x Lucie_*.AppImage</code>, then run the file.</li>
       </ol>
       <p>The packages are for 64-bit Intel and AMD computers and need WebKitGTK 4.1, which Ubuntu 22.04 and later already have.</p>
     </details>
@@ -240,7 +239,7 @@
   var NOTES = {
     mac: "macOS 13 or later, Apple silicon and Intel.",
     windows: "Windows 10 or later, 64-bit.",
-    linux: "64-bit Intel and AMD. Also as .deb and .rpm below."
+    linux: "For Debian and Ubuntu, 64-bit Intel and AMD. Fedora and openSUSE: use the .rpm below."
   };
   var button = document.getElementById("download");
   var label = document.getElementById("download-label");
@@ -263,7 +262,7 @@
       var files = {
         mac: [["macOS (.dmg)", pick(assets, /\.dmg$/)]],
         windows: [["Windows (.exe)", pick(assets, /\.exe$/)]],
-        linux: [["Linux (.AppImage)", pick(assets, /\.AppImage$/)], ["Linux (.deb)", pick(assets, /\.deb$/)], ["Linux (.rpm)", pick(assets, /\.rpm$/)]]
+        linux: [["Linux (.deb)", pick(assets, /\.deb$/)], ["Linux (.rpm)", pick(assets, /\.rpm$/)], ["Linux (.AppImage)", pick(assets, /\.AppImage$/)]]
       };
       Object.keys(files).forEach(function (key) {
         files[key] = files[key].filter(function (entry) { return entry[1]; });
