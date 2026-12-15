@@ -3,14 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lucie: an API client for macOS that keeps your data on your Mac</title>
-<meta name="description" content="Lucie is a desktop API client for macOS. Send HTTP requests, organise them in collections, switch environments, run scripts. Everything is stored on your Mac.">
-<link rel="icon" href="icon.png">
+<title>Lucie: a desktop API client that keeps your data on your computer</title>
+<meta name="description" content="Lucie is a desktop API client for macOS, Windows and Linux. Send HTTP requests, organise them in collections, switch environments and run scripts. No account, no sync: everything stays in one file on your computer.">
+<link rel="canonical" href="https://phanvanquyen.github.io/lucie/">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#1570ef">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lucie">
+<meta property="og:title" content="Lucie: a desktop API client that keeps your data on your computer">
+<meta property="og:description" content="Send HTTP requests, organise them in collections, switch environments and run scripts. No account, no sync. For macOS, Windows and Linux.">
+<meta property="og:url" content="https://phanvanquyen.github.io/lucie/">
+<meta property="og:image" content="https://phanvanquyen.github.io/lucie/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Lucie window with a request to api.example.com, next to the Lucie dog icon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lucie: a desktop API client that keeps your data on your computer">
+<meta name="twitter:description" content="Send HTTP requests, organise them in collections, switch environments and run scripts. No account, no sync.">
+<meta name="twitter:image" content="https://phanvanquyen.github.io/lucie/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Lucie",
+  "description": "A desktop API client that keeps requests, environments and history in one file on your computer.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS 13 or later, Windows 10 or later, Linux",
+  "url": "https://phanvanquyen.github.io/lucie/",
+  "image": "https://phanvanquyen.github.io/lucie/og.jpg",
+  "screenshot": "https://phanvanquyen.github.io/lucie/img/lucie-app.jpg",
+  "downloadUrl": "https://github.com/phanvanquyen/lucie/releases/latest",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #fbfbfd; --fg: #16181d; --muted: #5d6470; --line: #e3e5ea; --card: #ffffff;
-    --accent: #1570ef; --accent-fg: #ffffff; --code: #f1f2f5;
+    --bg: #ffffff; --fg: #16181d; --muted: #5d6470; --line: #e3e5ea; --card: #f6f7f9;
+    --accent: #1570ef; --accent-fg: #ffffff; --code: #f1f2f5; --paper: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #17181b; --fg: #eef0f3; --muted: #a2a8b3; --line: #2e3036; --card: #1f2024; --accent: #3d8bfd; --code: #26282d; }
@@ -18,49 +49,95 @@
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", sans-serif;
   }
-  main { max-width: 680px; margin: 0 auto; padding: 72px 24px 56px; }
-  header img { width: 96px; height: 96px; display: block; margin-bottom: 20px; }
-  h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 12px; }
-  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+  main { max-width: 960px; margin: 0 auto; padding: 64px 24px 56px; }
+  .narrow { max-width: 680px; }
   svg { fill: none; stroke: currentColor; stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round; }
+  a { color: var(--accent); }
+  a:focus-visible, summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px; }
+
+  header { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+  header .logo { width: 96px; height: 96px; display: block; margin-bottom: 20px; }
+  h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 12px; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 32em; }
+  .download {
+    display: inline-flex; align-items: center; gap: 9px; background: var(--accent); color: var(--accent-fg);
+    text-decoration: none; font-weight: 600; font-size: 17px; padding: 13px 22px; border-radius: 10px;
+  }
+  .download:hover { filter: brightness(1.08); }
   .download svg { width: 20px; height: 20px; }
-  .features { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
-  .features li { display: flex; gap: 12px; margin: 0; align-items: flex-start; }
+  .meta { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+  .others { font-size: 14px; margin: 6px 0 0; color: var(--muted); }
+  .others a { margin-right: 14px; white-space: nowrap; }
+  /* Ảnh bộ icon có nền trắng: đặt trên giấy trắng để không lộ khung ở giao diện tối. */
+  .paper { background: var(--paper); border-radius: 18px; }
+  .wave { width: 150px; padding: 8px; }
+  .wave img { width: 100%; display: block; }
+
+  .shot { margin: 44px 0 0; }
+  .shot img {
+    width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line);
+    box-shadow: 0 18px 50px rgba(16, 40, 90, 0.16);
+  }
+  h2 { font-size: 22px; margin: 56px 0 16px; letter-spacing: -0.01em; }
+  .features { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 28px; }
+  .features li { display: flex; gap: 12px; align-items: flex-start; }
   .features p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
   .glyph {
     flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
     color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent);
   }
   .glyph svg { width: 21px; height: 21px; }
-  @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
-  .download {
-    display: inline-flex; align-items: center; gap: 9px; background: var(--accent); color: var(--accent-fg); text-decoration: none;
-    font-weight: 600; font-size: 17px; padding: 13px 22px; border-radius: 10px;
+  code { font: 13px/1.5 "SF Mono", Menlo, Consolas, monospace; background: var(--code); padding: 2px 6px; border-radius: 5px; word-break: break-all; }
+
+  .dog { display: grid; grid-template-columns: 250px 1fr; gap: 12px 36px; align-items: center; padding: 28px 32px; color: #16181d; }
+  .dog h2 { margin: 0 0 8px; }
+  .dog p { margin: 0 0 18px; color: #5d6470; max-width: 30em; }
+  .dog .mascot { width: 100%; height: auto; display: block; grid-row: span 2; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .row img { display: block; height: auto; }
+  .alts img { width: 72px; }
+  .moods img { width: 92px; }
+
+  details { border: 1px solid var(--line); border-radius: 10px; padding: 0 16px; margin-top: 10px; background: var(--card); }
+  summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  details ol { padding-left: 22px; margin: 0 0 12px; }
+  details li { margin: 6px 0; }
+  details p { margin: 0 0 12px; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+  footer img { width: 84px; height: auto; display: block; }
+
+  @media (max-width: 760px) {
+    main { padding-top: 40px; }
+    header { grid-template-columns: 1fr; }
+    .wave { display: none; }
+    .features { grid-template-columns: 1fr; }
+    .dog { grid-template-columns: 1fr; padding: 22px; }
+    .dog .mascot { max-width: 220px; grid-row: auto; }
+    h1 { font-size: 38px; }
   }
-  .download:hover { filter: brightness(1.08); }
-  .download:focus-visible, a:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px; }
-  .meta { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
-  h2 { font-size: 20px; margin: 48px 0 12px; }
-  ul, ol { padding-left: 22px; margin: 0; }
-  li { margin: 6px 0; }
-  code { font: 13px/1.5 "SF Mono", Menlo, monospace; background: var(--code); padding: 2px 6px; border-radius: 5px; word-break: break-all; }
-  .note { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 14px 16px; margin-top: 14px; }
-  .note p { margin: 0 0 8px; } .note p:last-child { margin: 0; }
-  a { color: var(--accent); }
-  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <img src="icon.png" alt="">
-    <h1>Lucie</h1>
-    <p class="lead">An API client for macOS. Your requests, environments and history stay in one file on your Mac, with no account and no sync.</p>
-    <a class="download" href="https://github.com/phanvanquyen/lucie/releases/latest" id="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="download-label">Download for macOS</span></a>
-    <p class="meta" id="meta">macOS 13 or later, Apple silicon and Intel.</p>
+    <div>
+      <img class="logo" src="icon.png" width="96" height="96" alt="Lucie app icon">
+      <h1>Lucie</h1>
+      <p class="lead">A desktop API client. Your requests, environments and history stay in one file on your computer, with no account and no sync.</p>
+      <a class="download" href="https://github.com/phanvanquyen/lucie/releases/latest" id="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="download-label">Download Lucie</span></a>
+      <p class="meta" id="meta">For macOS, Windows and Linux.</p>
+      <p class="others" id="others"><a href="https://github.com/phanvanquyen/lucie/releases/latest">All downloads</a></p>
+    </div>
+    <div class="paper wave"><img src="img/sticker-wave.jpg" width="248" height="278" alt="The Lucie dog waving a paw"></div>
   </header>
+
+  <figure class="shot">
+    <img src="img/lucie-app.jpg" srcset="img/lucie-app-900.jpg 900w, img/lucie-app.jpg 1800w" sizes="(max-width: 960px) 100vw, 912px"
+         width="1800" height="1042" alt="The Lucie window: collections in the sidebar, a POST request to api.example.com with params, headers and body tabs, and the response area below">
+  </figure>
 
   <h2>What it does</h2>
   <ul class="features">
@@ -90,37 +167,133 @@
     </li>
   </ul>
 
-  <h2>Install</h2>
-  <ol>
-    <li>Open the downloaded <code>.dmg</code> and drag Lucie into Applications.</li>
-    <li>Open Lucie from Applications.</li>
-  </ol>
-  <div class="note">
-    <p><strong>If macOS says it cannot verify Lucie:</strong> Lucie is not yet notarised by Apple, so the first launch needs one extra step.</p>
-    <p>Open System Settings, go to Privacy &amp; Security, scroll to the message about Lucie and choose Open Anyway. Or run this once in Terminal:</p>
-    <p><code>xattr -dr com.apple.quarantine /Applications/Lucie.app</code></p>
-  </div>
+  <section class="paper dog" style="margin-top: 56px">
+    <img class="mascot" src="img/mascot.jpg" width="485" height="685" loading="lazy" alt="The Lucie dog, a fluffy cream-white dog, sitting and smiling">
+    <div>
+      <h2>The dog on the icon</h2>
+      <p>Lucie comes with a small icon set: the app icon, three alternates, and a few moods for the times an API does not answer the way you hoped.</p>
+      <div class="row alts">
+        <img src="icons/icon-256.png" width="72" height="72" loading="lazy" alt="Lucie app icon">
+        <img src="img/icon-wink.jpg" width="236" height="230" loading="lazy" alt="Alternate icon: the dog tilting its head">
+        <img src="img/icon-happy.jpg" width="238" height="230" loading="lazy" alt="Alternate icon: the dog laughing with eyes closed">
+        <img src="img/icon-shape.jpg" width="220" height="230" loading="lazy" alt="Alternate icon: a white dog silhouette on blue">
+        <img src="img/icon-paw.jpg" width="216" height="230" loading="lazy" alt="Alternate icon: a white paw print on blue">
+      </div>
+    </div>
+    <div class="row moods">
+      <img src="img/sticker-laugh.jpg" width="236" height="278" loading="lazy" alt="Sticker: the dog laughing">
+      <img src="img/sticker-rest.jpg" width="270" height="278" loading="lazy" alt="Sticker: the dog resting its chin, a scribble above its head">
+      <img src="img/sticker-ask.jpg" width="244" height="278" loading="lazy" alt="Sticker: the dog peeking up with a question mark">
+      <img src="img/sticker-sleep.jpg" width="240" height="278" loading="lazy" alt="Sticker: the dog asleep">
+    </div>
+  </section>
 
-  <h2>Check your download</h2>
-  <p>Each release lists the SHA-256 of its file. Compare it with <code>shasum -a 256 ~/Downloads/Lucie-*.dmg</code>.</p>
+  <div class="narrow">
+    <h2>Install</h2>
+    <details id="install-mac">
+      <summary>macOS</summary>
+      <ol>
+        <li>Open the downloaded <code>.dmg</code> and drag Lucie into Applications.</li>
+        <li>Open Lucie from Applications. It needs macOS 13 or later and runs on Apple silicon and Intel.</li>
+      </ol>
+      <p><strong>If macOS says it cannot verify Lucie:</strong> Lucie is not yet notarised by Apple. Open System Settings, go to Privacy &amp; Security, scroll to the message about Lucie and choose Open Anyway. Or run this once in Terminal:</p>
+      <p><code>xattr -dr com.apple.quarantine /Applications/Lucie.app</code></p>
+    </details>
+    <details id="install-windows">
+      <summary>Windows</summary>
+      <ol>
+        <li>Run the downloaded <code>-setup.exe</code>. It installs for your user only and needs Windows 10 or later, 64-bit.</li>
+        <li>Open Lucie from the Start menu.</li>
+      </ol>
+      <p><strong>If Windows shows "Windows protected your PC":</strong> the installer is not code-signed yet. Choose More info, then Run anyway.</p>
+    </details>
+    <details id="install-linux">
+      <summary>Linux</summary>
+      <ol>
+        <li>Debian and Ubuntu: <code>sudo apt install ./Lucie_*_amd64.deb</code></li>
+        <li>Fedora and openSUSE: <code>sudo rpm -i Lucie-*.x86_64.rpm</code></li>
+        <li>Anything else: <code>chmod +x Lucie_*.AppImage</code>, then run the file.</li>
+      </ol>
+      <p>The packages are for 64-bit Intel and AMD computers and need WebKitGTK 4.1, which Ubuntu 22.04 and later already have.</p>
+    </details>
+
+    <h2>Check your download</h2>
+    <p>Each release lists the SHA-256 of its files. Compare with <code>shasum -a 256 &lt;file&gt;</code> on macOS and Linux, or <code>Get-FileHash &lt;file&gt;</code> in PowerShell.</p>
+  </div>
 
   <footer>
     <a href="https://github.com/phanvanquyen/lucie/releases">All versions and release notes</a>
+    <span class="paper"><img src="img/sticker-sleep.jpg" width="240" height="278" loading="lazy" alt=""></span>
   </footer>
 </main>
 <script>
-  // Lấy bản mới nhất để nút tải trỏ thẳng vào file .dmg; lỗi mạng thì nút vẫn mở trang release.
+(function () {
+  // Hệ điều hành của người xem quyết định nút tải chính; các bản còn lại nằm ở dòng bên dưới.
+  var ua = navigator.userAgent || "";
+  var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  var os = /Android|iPhone|iPad|iPod/i.test(ua) ? null
+    : /Win/i.test(platform) || /Windows/i.test(ua) ? "windows"
+    : /Mac/i.test(platform) || /Macintosh/i.test(ua) ? "mac"
+    : /Linux|X11|CrOS/i.test(platform + ua) ? "linux"
+    : null;
+  var NAMES = { mac: "macOS", windows: "Windows", linux: "Linux" };
+  var NOTES = {
+    mac: "macOS 13 or later, Apple silicon and Intel.",
+    windows: "Windows 10 or later, 64-bit.",
+    linux: "64-bit Intel and AMD. Also as .deb and .rpm below."
+  };
+  var button = document.getElementById("download");
+  var label = document.getElementById("download-label");
+  var meta = document.getElementById("meta");
+  var others = document.getElementById("others");
+  var opened = document.getElementById("install-" + (os || "mac"));
+  if (opened) opened.open = true;
+  if (os) label.textContent = "Download for " + NAMES[os];
+
+  function pick(assets, pattern) {
+    return assets.filter(function (a) { return pattern.test(a.name); })[0];
+  }
+  function megabytes(asset) { return Math.round(asset.size / 1048576) + " MB"; }
+
   fetch("https://api.github.com/repos/phanvanquyen/lucie/releases/latest")
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
     .then(function (release) {
-      var dmg = (release.assets || []).find(function (a) { return /\.dmg$/.test(a.name); });
-      if (!dmg) return;
-      document.getElementById("download").href = dmg.browser_download_url;
-      document.getElementById("download-label").textContent = "Download Lucie " + release.tag_name.replace(/^v/, "");
-      document.getElementById("meta").textContent =
-        Math.round(dmg.size / 1048576) + " MB. macOS 13 or later, Apple silicon and Intel.";
+      var assets = release.assets || [];
+      var version = release.tag_name.replace(/^v/, "");
+      var files = {
+        mac: [["macOS (.dmg)", pick(assets, /\.dmg$/)]],
+        windows: [["Windows (.exe)", pick(assets, /\.exe$/)]],
+        linux: [["Linux (.AppImage)", pick(assets, /\.AppImage$/)], ["Linux (.deb)", pick(assets, /\.deb$/)], ["Linux (.rpm)", pick(assets, /\.rpm$/)]]
+      };
+      Object.keys(files).forEach(function (key) {
+        files[key] = files[key].filter(function (entry) { return entry[1]; });
+      });
+      var main = os && files[os][0];
+      if (main) {
+        button.href = main[1].browser_download_url;
+        label.textContent = "Download Lucie " + version + " for " + NAMES[os];
+        meta.textContent = megabytes(main[1]) + ". " + NOTES[os];
+      } else if (os) {
+        label.textContent = "See all downloads";
+        meta.textContent = "Lucie " + version + " is not available for " + NAMES[os] + " yet.";
+      } else {
+        label.textContent = "Download Lucie " + version;
+        meta.textContent = "Lucie runs on desktop computers: macOS, Windows and Linux.";
+      }
+      others.textContent = "";
+      Object.keys(files).forEach(function (key) {
+        files[key].forEach(function (entry) {
+          if (main && entry[1] === main[1]) return;
+          var link = document.createElement("a");
+          link.href = entry[1].browser_download_url;
+          link.textContent = entry[0];
+          others.appendChild(link);
+        });
+      });
+      if (others.firstChild) others.insertBefore(document.createTextNode(os ? "Other downloads: " : "Downloads: "), others.firstChild);
     })
     .catch(function () {});
+})();
 </script>
 </body>
 </html>
