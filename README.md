@@ -23,8 +23,16 @@
 - Keeps requests in workspaces, collections and folders, with a history of everything you sent.
 - Switches between environments; write `{{base_url}}` anywhere and Lucie fills it in.
 - Runs scripts before and after a request, for example to create a request id or save a token from the response.
-- Runs a whole collection against a CSV data file and saves the results as CSV or JSON.
+- Runs a whole collection against a CSV or Excel data file and saves the results as CSV or JSON.
 - Imports and exports cURL commands and Postman collections.
+
+New in 1.1.0:
+
+- **Performance runs:** virtual users on a collection for a set time, with response time and latency percentiles, throughput and every error by kind.
+- **Faster functional runs:** up to 50 iterations at the same time, each with its own variables and cookies.
+- **The `lucie` command:** send, organise, import, export and run from a terminal, on the same data as the app, with JSON output and exit codes for scripts and CI.
+- **OAuth 2.0:** Authorization Code with PKCE, and Client Credentials.
+- **History:** search by what was sent, choose how long it is kept and whether responses are saved.
 
 ## Use it from an AI agent
 

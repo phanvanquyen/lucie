@@ -91,6 +91,21 @@
   .glyph svg { width: 21px; height: 21px; }
   code { font: 13px/1.5 "SF Mono", Menlo, Consolas, monospace; background: var(--code); padding: 2px 6px; border-radius: 5px; word-break: break-all; }
 
+  .tag {
+    display: inline-block; vertical-align: 3px; margin-left: 8px; padding: 2px 9px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent);
+  }
+  .soon { margin: -6px 0 18px; color: var(--muted); font-size: 15px; }
+  .intro { margin: -6px 0 20px; color: var(--muted); max-width: 40em; }
+  .terminal { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+  .terminal figure { margin: 0; min-width: 0; }
+  .terminal figcaption { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  pre {
+    margin: 0; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+    font: 13px/1.7 "SF Mono", Menlo, Consolas, monospace; overflow-x: auto; white-space: pre;
+  }
+  pre .dim { color: var(--muted); user-select: none; }
+
   .dog { display: grid; grid-template-columns: 250px 1fr; gap: 12px 36px; align-items: center; padding: 28px 32px; color: #16181d; }
   .dog h2 { margin: 0 0 8px; }
   .dog p { margin: 0 0 18px; color: #5d6470; max-width: 30em; }
@@ -114,6 +129,7 @@
     header { grid-template-columns: 1fr; }
     .wave { display: none; }
     .features { grid-template-columns: 1fr; }
+    .terminal { grid-template-columns: 1fr; }
     .dog { grid-template-columns: 1fr; padding: 22px; }
     .dog .mascot { max-width: 220px; grid-row: auto; }
     h1 { font-size: 38px; }
@@ -159,13 +175,59 @@
     </li>
     <li>
       <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.500l5 3.500-5 3.500z"/></svg></span>
-      <div><strong>Run a whole collection</strong><p>Feed it a CSV data file and save the results as CSV or JSON.</p></div>
+      <div><strong>Run a whole collection</strong><p>Feed it a CSV or Excel data file, check every response with scripts, and save the results as CSV or JSON.</p></div>
     </li>
     <li>
       <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v12M3 12l4 4 4-4M17 20V8M13 12l4-4 4 4"/></svg></span>
       <div><strong>Bring your work along</strong><p>Import and export cURL commands and Postman collections.</p></div>
     </li>
   </ul>
+
+  <h2 id="new">New in Lucie 1.1.0</h2>
+  <p class="soon" id="new-soon" hidden></p>
+  <p class="intro">Lucie now tests an API as well as calling it, and does both without its window: from a terminal, a CI job or an AI agent.</p>
+  <ul class="features">
+    <li>
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0M12 16l4-5M4 19h16"/></svg></span>
+      <div><strong>Performance runs</strong><p>Put virtual users on a collection for a set time, with a ramp-up if you want one. See response time and latency as p50, p90, p95 and p99, throughput, and every error by kind.</p></div>
+    </li>
+    <li>
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h11M12 4l3 3-3 3M4 12h16M17 9l3 3-3 3M4 17h11M12 14l3 3-3 3"/></svg></span>
+      <div><strong>Faster functional runs</strong><p>Run up to 50 iterations at the same time, each with its own variables and cookies, and take the data from an Excel file as well as CSV.</p></div>
+    </li>
+    <li>
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 10l2.500 2L8 14M13 14h3.500"/></svg></span>
+      <div><strong>The <code>lucie</code> command</strong><p>Everything the app does with requests, from a terminal and on the same data: send, organise, import, export and run. It prints JSON for scripts and tells CI the result by its exit code.</p></div>
+    </li>
+    <li>
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 4l1.700 4.800L17.500 10.500l-4.800 1.700L11 17l-1.700-4.800L4.500 10.500l4.800-1.700zM18.500 15.500v4M16.500 17.500h4"/></svg></span>
+      <div><strong>Skills for AI agents</strong><p>Three skills teach an agent such as Claude Code to set up requests, write and run API tests, and load-test an API in Lucie. What it builds is there for you to open.</p></div>
+    </li>
+    <li>
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.500"/><path d="M11.500 12H20M17 12v3M20 12v2.500"/></svg></span>
+      <div><strong>OAuth 2.0</strong><p>Lucie gets the access token itself, with Authorization Code and PKCE or with Client Credentials, and sends it with the request.</p></div>
+    </li>
+    <li>
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 5v4h4M12 8v4l3 2"/></svg></span>
+      <div><strong>A history you control</strong><p>Search it by what was sent, choose how long it is kept, and decide whether responses are saved with it.</p></div>
+    </li>
+  </ul>
+
+  <div class="terminal">
+    <figure>
+      <figcaption>From a terminal</figcaption>
+<pre><span class="dim">$ </span>lucie request GET https://api.example.com/users
+<span class="dim">$ </span>lucie run functional Users --data users.csv
+<span class="dim">$ </span>lucie run performance Users --users 50
+<span class="dim">$ </span>lucie help agents</pre>
+    </figure>
+    <figure>
+      <figcaption>In Claude Code, to add the <a href="https://github.com/phanvanquyen/lucie/tree/HEAD/agent-skills">skills</a></figcaption>
+<pre>/plugin marketplace add phanvanquyen/lucie
+/plugin install lucie@lucie</pre>
+    </figure>
+  </div>
+  <p class="meta">On macOS the app installs the <code>lucie</code> command the first time it opens and asks for your password once; on Windows and Linux the installer does it.</p>
 
   <section class="paper dog" style="margin-top: 56px">
     <img class="mascot" src="img/mascot.jpg" width="485" height="685" loading="lazy" alt="The Lucie dog, a fluffy cream-white dog, sitting and smiling">
@@ -252,6 +314,13 @@
   function pick(assets, pattern) {
     return assets.filter(function (a) { return pattern.test(a.name); })[0];
   }
+  function older(version, than) {
+    var a = version.split(".").map(Number), b = than.split(".").map(Number);
+    for (var i = 0; i < 3; i++) {
+      if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) < (b[i] || 0);
+    }
+    return false;
+  }
   function megabytes(asset) { return Math.round(asset.size / 1048576) + " MB"; }
 
   fetch("https://api.github.com/repos/phanvanquyen/lucie/releases/latest")
@@ -259,6 +328,12 @@
     .then(function (release) {
       var assets = release.assets || [];
       var version = release.tag_name.replace(/^v/, "");
+      // Phần "New in 1.1.0" có thể lên trang trước bản 1.1.0: khi đó nói rõ bản đang tải được là bản nào.
+      var soon = document.getElementById("new-soon");
+      if (soon && older(version, "1.1.0")) {
+        soon.textContent = "Lucie 1.1.0 is not out yet. The download above is Lucie " + version + ", which does not have these.";
+        soon.hidden = false;
+      }
       var files = {
         mac: [["macOS (.dmg)", pick(assets, /\.dmg$/)]],
         windows: [["Windows (.exe)", pick(assets, /\.exe$/)]],
