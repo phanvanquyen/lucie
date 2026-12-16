@@ -5,7 +5,7 @@
 <h1 align="center">Lucie</h1>
 
 <p align="center">
-  A desktop API client for macOS, Windows and Linux. Your requests, environments and history stay in one file on your computer,<br>
+  A desktop API client for macOS, Windows and Linux. Your requests, environments and history stay on your computer,<br>
   with no account and no sync.
 </p>
 
@@ -19,24 +19,19 @@
 
 ## What it does
 
-- Sends HTTP requests with params, headers, JSON, form and file bodies, and shows the response, cookies and timing.
-- Keeps requests in workspaces, collections and folders, with a history of everything you sent.
+- Sends HTTP requests with params, headers, JSON, form and file bodies, and shows the response, cookies, timing and latency.
+- Keeps requests in workspaces, collections and folders, with a history you can search and whose retention you choose.
 - Switches between environments; write `{{base_url}}` anywhere and Lucie fills it in.
-- Runs scripts before and after a request, for example to create a request id or save a token from the response.
-- Runs a whole collection against a CSV or Excel data file and saves the results as CSV or JSON.
+- Authorises with Basic, Bearer, an API key or OAuth 2.0 (Authorization Code with PKCE, Client Credentials), set once on a collection.
+- Runs scripts before and after a request, for example to create a request id, save a token from the response, or check the answer.
+- Runs a whole collection against a CSV or Excel data file, up to 50 iterations at the same time, and saves the results as CSV or JSON.
+- Load-tests an API: virtual users on a collection for a set time, with response time and latency percentiles, throughput and every error by kind.
 - Imports and exports cURL commands and Postman collections.
-
-New in 1.1.0:
-
-- **Performance runs:** virtual users on a collection for a set time, with response time and latency percentiles, throughput and every error by kind.
-- **Faster functional runs:** up to 50 iterations at the same time, each with its own variables and cookies.
-- **The `lucie` command:** send, organise, import, export and run from a terminal, on the same data as the app, with JSON output and exit codes for scripts and CI.
-- **OAuth 2.0:** Authorization Code with PKCE, and Client Credentials.
-- **History:** search by what was sent, choose how long it is kept and whether responses are saved.
+- Has a command, `lucie`, that sends, organises, imports, exports and runs from a terminal on the same data as the app, with JSON output and exit codes for scripts and CI.
 
 ## Use it from an AI agent
 
-From version 1.1.0 Lucie has a command, `lucie`, that works on the same data as the app, and a set of [skills for AI agents](agent-skills) that teach an agent such as Claude Code to use it: call and organize requests, write and run API tests, and load-test an API. In Claude Code:
+The `lucie` command works on the same data as the app, and Lucie comes with a set of [skills for AI agents](agent-skills) that teach an agent such as Claude Code to use it: call and organize requests, write and run API tests, and load-test an API. In Claude Code:
 
 ```
 /plugin marketplace add phanvanquyen/lucie
