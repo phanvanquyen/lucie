@@ -299,7 +299,7 @@
   var others = document.getElementById("others");
   var opened = document.getElementById("install-" + (os || "mac"));
   if (opened) opened.open = true;
-  if (os) label.textContent = "Download for " + NAMES[os];
+  if (os) label.textContent = "Download Lucie for " + NAMES[os];
 
   function pick(assets, pattern) {
     return assets.filter(function (a) { return pattern.test(a.name); })[0];
@@ -322,14 +322,15 @@
       var main = os && files[os][0];
       if (main) {
         button.href = main[1].browser_download_url;
-        label.textContent = "Download Lucie " + version + " for " + NAMES[os];
-        meta.textContent = megabytes(main[1]) + ". " + NOTES[os];
+        // Nút chỉ ghi tên hệ điều hành; số phiên bản nằm ở dòng nhỏ bên dưới.
+        label.textContent = "Download Lucie for " + NAMES[os];
+        meta.textContent = "Version " + version + ", " + megabytes(main[1]) + ". " + NOTES[os];
       } else if (os) {
         label.textContent = "See all downloads";
         meta.textContent = "Lucie " + version + " is not available for " + NAMES[os] + " yet.";
       } else {
-        label.textContent = "Download Lucie " + version;
-        meta.textContent = "Lucie runs on desktop computers: macOS, Windows and Linux.";
+        label.textContent = "Download Lucie";
+        meta.textContent = "Version " + version + ". Lucie runs on desktop computers: macOS, Windows and Linux.";
       }
       others.textContent = "";
       Object.keys(files).forEach(function (key) {
