@@ -248,6 +248,11 @@
     <h2>Install</h2>
     <details id="install-mac">
       <summary>macOS</summary>
+      <p><strong>With Homebrew</strong></p>
+      <pre class="command"><code>brew install --cask phanvanquyen/tap/lucie</code></pre>
+      <p>Then run this once, so that macOS lets Lucie open:</p>
+      <pre class="command"><code>xattr -dr com.apple.quarantine /Applications/Lucie.app</code></pre>
+      <p><strong>Or from the download above</strong></p>
       <ol>
         <li>Open the downloaded <code>.dmg</code> and drag Lucie into Applications.</li>
         <li>Open Terminal and run this once, so that macOS lets Lucie open:
@@ -255,7 +260,7 @@
         </li>
         <li>Open Lucie from Applications. It needs macOS 13 or later and runs on Apple silicon and Intel.</li>
       </ol>
-      <p><strong>Why step 2:</strong> Lucie is not yet notarised by Apple, so macOS says it "could not verify" a copy that came from a browser or a chat app, and does not open it. The command takes the download mark off Lucie and nothing else.</p>
+      <p><strong>Why the xattr command:</strong> Lucie is not yet notarised by Apple, so macOS says it "could not verify" a copy that came from a browser, a chat app or Homebrew, and does not open it. The command takes the download mark off Lucie and nothing else.</p>
       <p><strong>Without Terminal:</strong> open Lucie once and choose Done on the warning. Then open System Settings, go to Privacy &amp; Security, scroll to the message about Lucie and choose Open Anyway.</p>
     </details>
     <details id="install-windows">
