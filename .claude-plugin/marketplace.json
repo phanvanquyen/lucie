@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "lucie",
+  "description": "Agent skills for Lucie, the desktop API client.",
+  "owner": {
+    "name": "Phan Van Quyen"
+  },
+  "plugins": [
+    {
+      "name": "lucie",
+      "description": "Call and organize API requests, write and run API tests, and load-test an API with the lucie command.",
+      "source": "./agent-skills",
+      "category": "development",
+      "homepage": "https://phanvanquyen.github.io/lucie/"
+    }
+  ]
+}

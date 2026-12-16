@@ -26,6 +26,15 @@
 - Runs a whole collection against a CSV data file and saves the results as CSV or JSON.
 - Imports and exports cURL commands and Postman collections.
 
+## Use it from an AI agent
+
+From version 1.1.0 Lucie has a command, `lucie`, that works on the same data as the app, and a set of [skills for AI agents](agent-skills) that teach an agent such as Claude Code to use it: call and organize requests, write and run API tests, and load-test an API. In Claude Code:
+
+```
+/plugin marketplace add phanvanquyen/lucie
+/plugin install lucie@lucie
+```
+
 ## Install
 
 Get the file for your system from the [latest release](https://github.com/phanvanquyen/lucie/releases/latest), or let the [website](https://phanvanquyen.github.io/lucie/) pick it for you.

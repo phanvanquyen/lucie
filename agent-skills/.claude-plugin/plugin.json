@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "lucie",
+  "description": "Skills that teach an AI agent to work with the Lucie API client from the command line: call and organize API requests, write and run API tests, and load-test an API.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Phan Van Quyen",
+    "url": "https://github.com/phanvanquyen"
+  },
+  "homepage": "https://phanvanquyen.github.io/lucie/",
+  "repository": "https://github.com/phanvanquyen/lucie",
+  "keywords": ["api", "api-client", "api-testing", "performance-testing", "http", "lucie"]
+}
