@@ -20,7 +20,7 @@
 ## What it does
 
 - Sends HTTP requests with params, headers, JSON, form and file bodies, and shows the response, cookies, timing and latency.
-- Works with GraphQL (query, variables and a schema browser), WebSocket connections and gRPC methods from a `.proto` file.
+- Works with GraphQL (a schema explorer that writes the query from the fields you tick), WebSocket connections and gRPC methods from a `.proto` file.
 - Shows a JSON response as a tree with the type and size of every node, searches it, checks it against a JSON Schema, and compares two responses side by side.
 - Keeps requests in workspaces, collections and folders, with a history you can search and whose retention you choose.
 - Switches between environments; write `{{base_url}}` anywhere and Lucie fills it in.
