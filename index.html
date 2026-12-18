@@ -248,7 +248,7 @@
 /plugin install lucie@lucie</pre>
     </figure>
   </div>
-  <p class="meta">On macOS the app installs the <code>lucie</code> command the first time it opens and asks for your password once; on Windows and Linux the installer does it.</p>
+  <p class="meta">On macOS the app installs the <code>lucie</code> command the first time it opens and asks for your password once; on Windows and Linux the installer does it. A Linux server or CI job needs only the <a href="#install-linux"><code>lucie-cli</code> package</a>.</p>
 
   <section class="paper dog" style="margin-top: 56px">
     <img class="mascot" src="img/mascot.jpg" width="485" height="685" loading="lazy" alt="The Lucie dog, a fluffy cream-white dog, sitting and smiling">
@@ -304,6 +304,12 @@
         <li>Fedora and openSUSE: <code>sudo rpm -i Lucie-*.x86_64.rpm</code></li>
       </ol>
       <p>The packages are for 64-bit Intel and AMD computers and need WebKitGTK 4.1, which Ubuntu 22.04 and later already have.</p>
+      <p><strong>Servers, CI and containers:</strong> the <code>lucie-cli</code> package is the <code>lucie</code> command alone, with no app and no graphical libraries, for 64-bit Intel, AMD and ARM. On Debian and Ubuntu, add the Lucie repository once:</p>
+<pre>curl -fsSL https://phanvanquyen.github.io/lucie/apt/lucie.gpg | sudo tee /usr/share/keyrings/lucie.gpg &gt;/dev/null
+echo "deb [signed-by=/usr/share/keyrings/lucie.gpg] https://phanvanquyen.github.io/lucie/apt stable main" | sudo tee /etc/apt/sources.list.d/lucie.list
+sudo apt update &amp;&amp; sudo apt install lucie-cli</pre>
+      <p>The same repository has the app as <code>lucie</code> (Intel and AMD only); install one of the two, not both. On any other distribution, Alpine included, unpack the single file (<code>aarch64</code> for ARM); it needs the system CA certificates, the <code>ca-certificates</code> package on most distributions:</p>
+<pre>curl -fsSL https://github.com/phanvanquyen/lucie/releases/latest/download/lucie-cli-linux-x86_64.tar.gz | sudo tar -xz -C /usr/local/bin lucie</pre>
     </details>
 
     <h2>Check your download</h2>
@@ -354,7 +360,7 @@
       var files = {
         mac: [["macOS (.dmg)", pick(assets, /\.dmg$/)]],
         windows: [["Windows (.exe)", pick(assets, /\.exe$/)]],
-        linux: [["Linux (.deb)", pick(assets, /\.deb$/)], ["Linux (.rpm)", pick(assets, /\.rpm$/)], ["Linux (.AppImage)", pick(assets, /\.AppImage$/)]]
+        linux: [["Linux (.deb)", pick(assets, /^Lucie_.*\.deb$/)], ["Linux (.rpm)", pick(assets, /\.rpm$/)], ["Linux (.AppImage)", pick(assets, /\.AppImage$/)]]
       };
       Object.keys(files).forEach(function (key) {
         files[key] = files[key].filter(function (entry) { return entry[1]; });

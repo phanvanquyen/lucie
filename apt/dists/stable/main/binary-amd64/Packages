@@ -1,0 +1,35 @@
+Package: lucie
+Priority: optional
+Installed-Size: 60620
+Maintainer: quyenpv
+Architecture: amd64
+Version: 1.3.5
+Depends: libwebkit2gtk-4.1-0, libgtk-3-0
+Filename: pool/main/l/lucie/Lucie_1.3.5_amd64.deb
+Size: 20040542
+MD5sum: 1542afaf49361b5dbd1fd0ceceefeefa
+SHA1: f4abd311a5e27dc20125db336be5a483b3117c12
+SHA256: 07b1cc6da512701e69aee9cf0b345586325fded2ce7ae4801385369eab083067
+SHA512: 3e690e34d88ea0e597a57c76d417b12c0616a3ef83f5393808a837983916b949aaf22e3f53fcabd287d1841b835b754dbe90b86b47b8efe0073d5fc15e77c8a1
+Description: Lucie API client
+ (none)
+
+Package: lucie-cli
+Priority: optional
+Section: utils
+Installed-Size: 37192
+Maintainer: quyenpv
+Architecture: amd64
+Version: 1.3.5
+Depends: ca-certificates
+Conflicts: lucie
+Filename: pool/main/l/lucie-cli/lucie-cli_1.3.5_amd64.deb
+Size: 9602900
+MD5sum: 912443fec7051c4dc76e0b4d6a4bf3cd
+SHA1: 7ff6317b857ebfb1e4ea2e6ad3e2de2dbfb575c7
+SHA256: 2346be8b9692e3e2d9c59579a11cca4b5443bb9aecdb884755cce9eb69a58367
+SHA512: de2e26000e6db7b68909a4ef0fa1dd3b3bcd49f9ab426cfff07bad3843b3920441208b1637f2eea93a2f6ff52e60cccb98b927216c5a359442a0afb035f88021
+Description: Lucie API client, command line only
+ The lucie command without the desktop app, for servers, CI and containers.
+ It is one statically linked file and needs no graphical libraries.
+

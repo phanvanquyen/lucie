@@ -1,0 +1,19 @@
+Package: lucie-cli
+Priority: optional
+Section: utils
+Installed-Size: 30316
+Maintainer: quyenpv
+Architecture: arm64
+Version: 1.3.5
+Depends: ca-certificates
+Conflicts: lucie
+Filename: pool/main/l/lucie-cli/lucie-cli_1.3.5_arm64.deb
+Size: 8155716
+MD5sum: 3ea85a88de19b8e36ae41e12b9f23ad2
+SHA1: ec3e65ac29daa0d91102ba54fb3f4975e7106829
+SHA256: 5a176e0899e2e4deb778cfefaee481cf9618879aa665953fcd7f24533f7cfcc7
+SHA512: c588a2dacad461c7fc84a826e9c3b71a4791c9214c2f03a92c29945637ec42fd1b49b5e85cf07d492fb1e7651587929961f21bfa4880839c04074ee4d27c47c0
+Description: Lucie API client, command line only
+ The lucie command without the desktop app, for servers, CI and containers.
+ It is one statically linked file and needs no graphical libraries.
+

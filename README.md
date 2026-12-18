@@ -51,6 +51,23 @@ Get the file for your system from the [latest release](https://github.com/phanva
 | Windows 10 or later, 64-bit | `-setup.exe` | Installs for your user only. |
 | Debian, Ubuntu | `.deb` | `sudo apt install ./Lucie_*_amd64.deb` |
 | Fedora, openSUSE | `.rpm` | `sudo rpm -i Lucie-*.x86_64.rpm` |
+| Linux servers, CI, containers | `lucie-cli` | The `lucie` command alone, see below. |
+
+### The command alone, on Linux
+
+`lucie-cli` is the `lucie` command without the app: one statically linked file with no graphical libraries, for 64-bit Intel, AMD and ARM. On Debian and Ubuntu, add the Lucie repository once:
+
+```bash
+curl -fsSL https://phanvanquyen.github.io/lucie/apt/lucie.gpg | sudo tee /usr/share/keyrings/lucie.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/lucie.gpg] https://phanvanquyen.github.io/lucie/apt stable main" | sudo tee /etc/apt/sources.list.d/lucie.list
+sudo apt update && sudo apt install lucie-cli
+```
+
+The same repository has the app as `lucie` (Intel and AMD only); install one of the two, not both. On any other distribution, Alpine included, unpack the single file (`aarch64` for ARM); it needs the system CA certificates, the `ca-certificates` package on most distributions:
+
+```bash
+curl -fsSL https://github.com/phanvanquyen/lucie/releases/latest/download/lucie-cli-linux-x86_64.tar.gz | sudo tar -xz -C /usr/local/bin lucie
+```
 
 Lucie is not yet notarised by Apple or code-signed for Windows, so both systems warn on first launch.
 
