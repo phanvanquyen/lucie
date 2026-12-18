@@ -93,8 +93,8 @@ The login request stores the token in a variable from its post-response script, 
 
 ```javascript
 // login.js
-pm.test("login worked", () => pm.response.to.have.status(200));
-pm.environment.set("token", pm.response.json().token);
+lc.test("login worked", () => lc.response.to.have.status(200));
+lc.environment.set("token", lc.response.json().token);
 ```
 
 ```bash
@@ -102,7 +102,7 @@ python3 scripts/set_script.py id:<login request id> --post login.js
 lucie request send id:<login request id> --output json     # stores {{token}}
 ```
 
-`pm.environment.set` writes to the active private environment of the collection, or to the active global one when there is none. **With no active environment the script stops with an error**, so make one active before sending the login. The script language is a subset of Postman's `pm`; the lucie-api-testing skill has the full list.
+`lc.environment.set` writes to the active private environment of the collection, or to the active global one when there is none. **With no active environment the script stops with an error**, so make one active before sending the login. The script language is a subset of Postman's `pm`; the lucie-api-testing skill has the full list.
 
 ## Change a saved request
 
@@ -125,7 +125,7 @@ On `request create`, a partial `--json` file is fine (there is nothing to lose),
 
 ## Bring requests in from elsewhere
 
-- **Postman:** `lucie import <file> --output json` takes a Postman Collection v2.1, a Postman environment or globals file, or Lucie's own `.lucie.json`. It always creates something new. Read `data.report`: it lists every part Lucie removed or changed (scripts of a collection or folder are removed; scripts of requests are kept but only part of Postman's `pm` works), and the user should hear about them. Collection variables arrive as a private environment of the new collection. No imported environment is active yet: `lucie environment use <name> --collection <collection>`.
+- **Postman:** `lucie import <file> --output json` takes a Postman Collection v2.1, a Postman environment or globals file, or Lucie's own `.lucie.json`. It always creates something new. Read `data.report`: it lists every part Lucie removed or changed (scripts of a collection or folder are removed; scripts of requests are kept but only part of Postman's script API works), and the user should hear about them. Collection variables arrive as a private environment of the new collection. No imported environment is active yet: `lucie environment use <name> --collection <collection>`.
 - **cURL:** there is no import for it on the command line. Translate it: `-X` to the method, `-H` to `--header`, `-d` to `--body`, `-u user:pass` to basic authorization, then save it with `request create`.
 - **To hand a collection to someone:** `lucie collection export <collection> --file name.lucie.json`. The file holds the private environments with their values, secrets included.
 

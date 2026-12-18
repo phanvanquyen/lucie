@@ -5,7 +5,7 @@ Three skills that teach an AI coding agent (Claude Code, and any agent that read
 | Skill | For | What the agent can do with it |
 |---|---|---|
 | [`lucie-requests`](skills/lucie-requests/SKILL.md) | Developers | Call and debug an API, save requests into collections, set up environments and authorization, chain a login token, import a Postman collection |
-| [`lucie-api-testing`](skills/lucie-api-testing/SKILL.md) | Developers and testers | Write checks (`pm.test`) for an API from its spec, run them as a suite, run data-driven cases from a CSV or Excel file, give a pass or fail verdict, run in CI |
+| [`lucie-api-testing`](skills/lucie-api-testing/SKILL.md) | Developers and testers | Write checks (`lc.test`) for an API from its spec, run them as a suite, run data-driven cases from a CSV or Excel file, give a pass or fail verdict, run in CI |
 | [`lucie-performance-testing`](skills/lucie-performance-testing/SKILL.md) | Testers | Run a load test with virtual users and check response time, throughput and error rate against your limits |
 
 ## What you need

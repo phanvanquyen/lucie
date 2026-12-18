@@ -1,11 +1,11 @@
 ---
 name: lucie-api-testing
-description: Write and run API tests with the Lucie API client and its `lucie` command - checks in JavaScript (pm.test) on saved requests, suites run with `lucie run functional`, data files (CSV or Excel) for data-driven cases, negative cases, and a pass or fail verdict for people or CI. Use this whenever the user wants to test an API or an endpoint against a spec, write or fix test scripts or assertions in Lucie, run a collection or folder as a test suite or a regression or smoke test, run the same requests over rows of test data, understand why a Lucie run shows errors or failures, or wire Lucie tests into CI, even when they only say "write tests for this API" or "QA this endpoint". Not for load tests (lucie-performance-testing) and not for one-off calls (lucie-requests).
+description: Write and run API tests with the Lucie API client and its `lucie` command - checks in JavaScript (lc.test) on saved requests, suites run with `lucie run functional`, data files (CSV or Excel) for data-driven cases, negative cases, and a pass or fail verdict for people or CI. Use this whenever the user wants to test an API or an endpoint against a spec, write or fix test scripts or assertions in Lucie, run a collection or folder as a test suite or a regression or smoke test, run the same requests over rows of test data, understand why a Lucie run shows errors or failures, or wire Lucie tests into CI, even when they only say "write tests for this API" or "QA this endpoint". Not for load tests (lucie-performance-testing) and not for one-off calls (lucie-requests).
 ---
 
 # Testing an API with Lucie
 
-In Lucie a test is a saved request with a **post-response script** that holds checks (`pm.test`). A suite is a collection or a folder. `lucie run functional` goes through its requests in the order of the tree and reports each call. Everything you build is saved in the user's Lucie, so they can open the suite in the app, read the checks and run it again without you.
+In Lucie a test is a saved request with a **post-response script** that holds checks (`lc.test`). A suite is a collection or a folder. `lucie run functional` goes through its requests in the order of the tree and reports each call. Everything you build is saved in the user's Lucie, so they can open the suite in the app, read the checks and run it again without you.
 
 ## Ground rules
 
@@ -82,14 +82,14 @@ A suite should leave the server as it found it and not depend on what an earlier
 
 ```javascript
 // create-book.js
-pm.test("status is 201", () => pm.response.to.have.status(201));
-const book = pm.response.json();
-pm.test("returns the book with an id", () => {
-  pm.expect(book.id).to.be.a("number");
-  pm.expect(book.title).to.equal(pm.variables.get("title"));
+lc.test("status is 201", () => lc.response.to.have.status(201));
+const book = lc.response.json();
+lc.test("returns the book with an id", () => {
+  lc.expect(book.id).to.be.a("number");
+  lc.expect(book.title).to.equal(lc.variables.get("title"));
 });
-pm.test("Location points at the new book", () => pm.expect(pm.response.headers.get("Location")).to.equal("/books/" + book.id));
-pm.environment.set("book_id", book.id);
+lc.test("Location points at the new book", () => lc.expect(lc.response.headers.get("Location")).to.equal("/books/" + book.id));
+lc.environment.set("book_id", book.id);
 ```
 
 ```bash
@@ -100,10 +100,10 @@ Use the script and not `lucie request update --json` with a file that holds only
 
 How to write checks that tell the truth:
 
-- One `pm.test` per thing that can be wrong, named as a fact ("status is 201", "total counts the items"). The name is what the report shows when it fails.
-- Code outside `pm.test` that throws **stops the script**: the checks after it never run, and the call becomes an error with `scriptError`. Parse the body after the status check, and keep risky reads inside a `pm.test`.
+- One `lc.test` per thing that can be wrong, named as a fact ("status is 201", "total counts the items"). The name is what the report shows when it fails.
+- Code outside `lc.test` that throws **stops the script**: the checks after it never run, and the call becomes an error with `scriptError`. Parse the body after the status check, and keep risky reads inside a `lc.test`.
 - Check the content, not only the status: a 200 with the wrong body is the bug that status-only suites miss.
-- The script language is a **subset of Postman's**. `pm.sendRequest`, `pm.collectionVariables`, `postman.setNextRequest`, `require` (except `uuid`) and timers do not exist, and several `pm.expect` forms differ, some silently: `.deep.equal` compares like `.equal` (use `.eql` for objects and arrays), and `.property("a", 1)` ignores the value. **Read `references/script-api.md` before writing anything beyond status and simple equality**; it is the complete list.
+- The script language is a **subset of Postman's**. `lc.sendRequest`, `lc.collectionVariables`, `postman.setNextRequest`, `require` (except `uuid`) and timers do not exist, and several `lc.expect` forms differ, some silently: `.deep.equal` compares like `.equal` (use `.eql` for objects and arrays), and `.property("a", 1)` ignores the value. **Read `references/script-api.md` before writing anything beyond status and simple equality**; it is the complete list.
 
 ### 5. Send each request once, alone
 
@@ -138,8 +138,8 @@ valid,Dune,9.5,201
 
 ```javascript
 // bad-input.js
-const expected = Number(pm.iterationData.get("expected_status"));
-pm.test(pm.iterationData.get("case") + ": status is " + expected, () => pm.response.to.have.status(expected));
+const expected = Number(lc.iterationData.get("expected_status"));
+lc.test(lc.iterationData.get("case") + ": status is " + expected, () => lc.response.to.have.status(expected));
 ```
 
 ```bash

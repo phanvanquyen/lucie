@@ -20,13 +20,16 @@
 ## What it does
 
 - Sends HTTP requests with params, headers, JSON, form and file bodies, and shows the response, cookies, timing and latency.
+- Works with GraphQL (query, variables and a schema browser), WebSocket connections and gRPC methods from a `.proto` file.
+- Shows a JSON response as a tree with the type and size of every node, searches it, checks it against a JSON Schema, and compares two responses side by side.
 - Keeps requests in workspaces, collections and folders, with a history you can search and whose retention you choose.
 - Switches between environments; write `{{base_url}}` anywhere and Lucie fills it in.
 - Authorises with Basic, Bearer, an API key or OAuth 2.0 (Authorization Code with PKCE, Client Credentials), set once on a collection.
-- Runs scripts before and after a request, for example to create a request id, save a token from the response, or check the answer.
+- Runs scripts before and after a request (`lc.test`, `lc.environment.set`), for example to create a request id, save a token from the response, or check the answer.
 - Runs a whole collection against a CSV or Excel data file, up to 50 iterations at the same time, and saves the results as CSV or JSON.
 - Load-tests an API: virtual users on a collection for a set time, with response time and latency percentiles, throughput and every error by kind.
-- Imports and exports cURL commands and Postman collections.
+- Imports cURL commands, Postman collections and OpenAPI or Swagger specs, and exports cURL and Postman collections.
+- Sends through an HTTP, HTTPS or SOCKS5 proxy, with client certificates and your own CA for the hosts that need them.
 - Has a command, `lucie`, that sends, organises, imports, exports and runs from a terminal on the same data as the app, with JSON output and exit codes for scripts and CI.
 
 ## Use it from an AI agent
