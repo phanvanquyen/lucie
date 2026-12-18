@@ -14,6 +14,8 @@
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://phanvanquyen.github.io/lucie/">Website</a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="CLI.md">Command line</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://github.com/phanvanquyen/lucie/releases">All versions</a>
 </p>
 
@@ -30,7 +32,17 @@
 - Load-tests an API: virtual users on a collection for a set time, with response time and latency percentiles, throughput and every error by kind.
 - Imports cURL commands, Postman collections and OpenAPI or Swagger specs, and exports cURL and Postman collections.
 - Sends through an HTTP, HTTPS or SOCKS5 proxy, with client certificates and your own CA for the hosts that need them.
-- Has a command, `lucie`, that sends, organises, imports, exports and runs from a terminal on the same data as the app, with JSON output and exit codes for scripts and CI.
+- Has a command, `lucie`, that sends, organises, imports, exports and runs from a terminal on the same data as the app, with JSON output and exit codes for scripts and CI. Every command is in [CLI.md](CLI.md).
+
+## Who it is for
+
+Lucie is made first for **backend developers** and **QA and testers** who work with HTTP APIs every day and want their requests, tokens and test data to stay on their own computer.
+
+- **Backend and API developers**: import an OpenAPI spec or a Postman collection, switch between local, staging and production, log in once and reuse the token, and compare responses before and after a change.
+- **QA and testers**: write checks on a request, run a collection once per row of a CSV or Excel file, keep the results as CSV or JSON, and load-test before a release.
+- **DevOps and CI**: install `lucie-cli` on a Linux server or runner and fail a job when an API test does not pass.
+- **Teams that keep data in house**: no account and no sync, with proxies, client certificates and your own CA for internal APIs.
+- **People who work with an AI agent**: skills that let Claude Code call, test and load-test an API through Lucie.
 
 ## Use it from an AI agent
 
@@ -63,7 +75,9 @@ echo "deb [signed-by=/usr/share/keyrings/lucie.gpg] https://phanvanquyen.github.
 sudo apt update && sudo apt install lucie-cli
 ```
 
-The same repository has the app as `lucie` (Intel and AMD only); install one of the two, not both. On any other distribution, Alpine included, unpack the single file (`aarch64` for ARM); it needs the system CA certificates, the `ca-certificates` package on most distributions:
+The same repository has the desktop app: `sudo apt install lucie`.
+
+`lucie-cli` and the app both install `/usr/bin/lucie`: install one of the two. On any other distribution, Alpine included, unpack the single file (`aarch64` for ARM); it needs the system CA certificates, the `ca-certificates` package on most distributions:
 
 ```bash
 curl -fsSL https://github.com/phanvanquyen/lucie/releases/latest/download/lucie-cli-linux-x86_64.tar.gz | sudo tar -xz -C /usr/local/bin lucie
