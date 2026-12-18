@@ -54,7 +54,8 @@ Get the file for your system from the [latest release](https://github.com/phanva
 
 Lucie is not yet notarised by Apple or code-signed for Windows, so both systems warn on first launch.
 
-- macOS: open System Settings, go to Privacy & Security, scroll to the message about Lucie and choose Open Anyway. Or run `xattr -dr com.apple.quarantine /Applications/Lucie.app` once in Terminal.
+- macOS with Homebrew: `brew install --cask phanvanquyen/tap/lucie` installs Lucie with no warning.
+- macOS from the `.dmg`: open System Settings, go to Privacy & Security, scroll to the message about Lucie and choose Open Anyway. Or run `xattr -dr com.apple.quarantine /Applications/Lucie.app` once in Terminal.
 - Windows: on "Windows protected your PC", choose More info, then Run anyway.
 
 ## The icon

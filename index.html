@@ -146,7 +146,7 @@
       <a class="download" href="https://github.com/phanvanquyen/lucie/releases/latest" id="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="download-label">Download Lucie</span></a>
       <p class="meta" id="meta">For macOS, Windows and Linux.</p>
       <p class="others" id="others"><a href="https://github.com/phanvanquyen/lucie/releases/latest">All downloads</a></p>
-      <p class="meta" id="mac-note" hidden>macOS does not open Lucie right after the download. <a href="#install-mac">One command in Install</a> lets it open.</p>
+      <p class="meta" id="mac-note" hidden>macOS does not open Lucie right after the download. <a href="#install-mac">One command in Install</a> lets it open, and Homebrew needs none.</p>
     </div>
     <div class="paper wave"><img src="img/sticker-wave.jpg?v=3" width="235" height="256" alt="The Lucie dog waving a paw"></div>
   </header>
@@ -277,8 +277,7 @@
       <summary>macOS</summary>
       <p><strong>With Homebrew</strong></p>
       <pre class="command"><code>brew install --cask phanvanquyen/tap/lucie</code></pre>
-      <p>Then run this once, so that macOS lets Lucie open:</p>
-      <pre class="command"><code>xattr -dr com.apple.quarantine /Applications/Lucie.app</code></pre>
+      <p>Lucie then opens from Applications with no further step.</p>
       <p><strong>Or from the download above</strong></p>
       <ol>
         <li>Open the downloaded <code>.dmg</code> and drag Lucie into Applications.</li>
@@ -287,7 +286,7 @@
         </li>
         <li>Open Lucie from Applications. It needs macOS 13 or later and runs on Apple silicon and Intel.</li>
       </ol>
-      <p><strong>Why the xattr command:</strong> Lucie is not yet notarised by Apple, so macOS says it "could not verify" a copy that came from a browser, a chat app or Homebrew, and does not open it. The command takes the download mark off Lucie and nothing else.</p>
+      <p><strong>Why the xattr command:</strong> Lucie is not yet notarised by Apple, so macOS says it "could not verify" a copy that came from a browser or a chat app, and does not open it. The command takes the download mark off Lucie and nothing else. Homebrew runs it for you.</p>
       <p><strong>Without Terminal:</strong> open Lucie once and choose Done on the warning. Then open System Settings, go to Privacy &amp; Security, scroll to the message about Lucie and choose Open Anyway.</p>
     </details>
     <details id="install-windows">
