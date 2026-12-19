@@ -47,6 +47,7 @@
     :root { --bg: #17181b; --fg: #eef0f3; --muted: #a2a8b3; --line: #2e3036; --card: #1f2024; --accent: #3d8bfd; --code: #26282d; }
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     margin: 0; background: var(--bg); color: var(--fg);
     font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", sans-serif;
@@ -66,6 +67,17 @@
   }
   .download:hover { filter: brightness(1.08); }
   .download svg { width: 20px; height: 20px; }
+  /* Người xem dùng Mac: lệnh Homebrew thay cho nút tải. */
+  .brew-label { font-weight: 600; margin: 0 0 8px; }
+  .brew { display: flex; align-items: stretch; max-width: 520px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
+  .brew pre { flex: 1; min-width: 0; margin: 0; border: 0; border-radius: 0; background: none; padding: 13px 16px; font-size: 14px; }
+  .brew code { background: none; padding: 0; word-break: normal; font-size: 14px; }
+  .brew button {
+    flex: none; border: 0; border-left: 1px solid var(--line); background: var(--accent); color: var(--accent-fg);
+    font: 600 15px/1 inherit; padding: 0 18px; cursor: pointer; font-family: inherit;
+  }
+  .brew button:hover { filter: brightness(1.08); }
+  .brew button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: -3px; }
   .meta { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
   .others { font-size: 14px; margin: 6px 0 0; color: var(--muted); }
   .others a { margin-right: 14px; white-space: nowrap; }
@@ -150,9 +162,16 @@
       <h1>Lucie</h1>
       <p class="lead">A desktop API client. Your requests, environments and history stay on your computer, with no account and no sync.</p>
       <a class="download" href="https://github.com/phanvanquyen/lucie/releases/latest" id="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="download-label">Download Lucie</span></a>
+      <div id="mac-install" hidden>
+        <p class="brew-label">Install Lucie with Homebrew</p>
+        <div class="brew">
+          <pre><span class="dim">$ </span><code id="brew-command">brew install --cask phanvanquyen/tap/lucie</code></pre>
+          <button type="button" id="brew-copy">Copy</button>
+        </div>
+      </div>
+      <p class="meta" id="mac-note" hidden>Paste it in Terminal; Lucie then opens from Applications with no warning. No Homebrew? Get it at <a href="https://brew.sh">brew.sh</a>, or <a href="#install-mac">install from the .dmg</a>.</p>
       <p class="meta" id="meta">For macOS, Windows and Linux.</p>
       <p class="others" id="others"><a href="https://github.com/phanvanquyen/lucie/releases/latest">All downloads</a></p>
-      <p class="meta" id="mac-note" hidden>macOS does not open Lucie right after the download. <a href="#install-mac">One command in Install</a> lets it open, and Homebrew needs none.</p>
     </div>
     <div class="paper wave"><img src="img/sticker-wave.jpg?v=3" width="235" height="256" alt="The Lucie dog waving a paw"></div>
   </header>
@@ -396,8 +415,28 @@
   var others = document.getElementById("others");
   var opened = document.getElementById("install-" + (os || "mac"));
   if (opened) opened.open = true;
-  // Bản macOS chưa được Apple notarize: người dùng Mac cần thấy ngay cạnh nút tải rằng còn một bước nữa.
-  if (os === "mac") document.getElementById("mac-note").hidden = false;
+  // Bản macOS chưa được Apple notarize nên file .dmg tải bằng trình duyệt cần thêm một bước mới mở được;
+  // cask Homebrew thì không. Người xem dùng Mac thấy lệnh brew thay cho nút tải, file .dmg nằm ở dòng dưới.
+  if (os === "mac") {
+    button.hidden = true;
+    document.getElementById("mac-install").hidden = false;
+    document.getElementById("mac-note").hidden = false;
+    meta.textContent = NOTES.mac;
+    var copy = document.getElementById("brew-copy");
+    copy.addEventListener("click", function () {
+      var text = document.getElementById("brew-command").textContent;
+      navigator.clipboard.writeText(text).then(function () {
+        copy.textContent = "Copied";
+        setTimeout(function () { copy.textContent = "Copy"; }, 1600);
+      }, function () {
+        var range = document.createRange();
+        range.selectNodeContents(document.getElementById("brew-command"));
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      });
+    });
+  }
   if (os) label.textContent = "Download Lucie for " + NAMES[os];
 
   function pick(assets, pattern) {
@@ -419,7 +458,11 @@
         files[key] = files[key].filter(function (entry) { return entry[1]; });
       });
       var main = os && files[os][0];
-      if (main) {
+      if (os === "mac") {
+        // Không có nút tải: bản .dmg vào dòng các file khác, đứng đầu.
+        meta.textContent = "Version " + version + ". " + NOTES.mac;
+        main = null;
+      } else if (main) {
         button.href = main[1].browser_download_url;
         // Nút chỉ ghi tên hệ điều hành; số phiên bản nằm ở dòng nhỏ bên dưới.
         label.textContent = "Download Lucie for " + NAMES[os];
@@ -441,7 +484,8 @@
           others.appendChild(link);
         });
       });
-      if (others.firstChild) others.insertBefore(document.createTextNode(os ? "Other downloads: " : "Downloads: "), others.firstChild);
+      var lead = os === "mac" ? "Or download: " : os ? "Other downloads: " : "Downloads: ";
+      if (others.firstChild) others.insertBefore(document.createTextNode(lead), others.firstChild);
     })
     .catch(function () {});
 })();
