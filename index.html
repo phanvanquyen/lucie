@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucie: a desktop API client that keeps your data on your computer</title>
-<meta name="description" content="Lucie is a desktop API client for macOS, Windows and Linux. Send HTTP requests, organise them in collections, run API tests and load tests, from the app, a terminal or an AI agent. No account, no sync: everything stays on your computer.">
+<meta name="description" content="Lucie is a desktop API client for macOS, Windows and Linux, built in Rust. Send HTTP requests, organise them in collections, run API tests and load tests, from the app, a terminal or an AI agent through MCP. No account, no sync: everything stays on your computer.">
 <link rel="canonical" href="https://phanvanquyen.github.io/lucie/">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -27,7 +27,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Lucie",
-  "description": "A desktop API client with API tests, load tests and a command line, that keeps requests, environments and history on your computer.",
+  "description": "A desktop API client built in Rust, with API tests, load tests, a command line and an MCP server for AI agents, that keeps requests, environments and history on your computer.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS 13 or later, Windows 10 or later, Linux",
   "url": "https://phanvanquyen.github.io/lucie/",
@@ -114,6 +114,7 @@
   .terminal { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .terminal figure { margin: 0; min-width: 0; }
   .terminal figcaption { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .terminal .wide { grid-column: 1 / -1; }
   pre {
     margin: 0; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
     font: 13px/1.7 "SF Mono", Menlo, Consolas, monospace; overflow-x: auto; white-space: pre;
@@ -224,8 +225,9 @@
     </li>
     <li class="wide">
       <h3>People who work with an AI agent</h3>
-      <p class="who">Ask Claude Code to call, test or load-test an API, and see the result in Lucie.</p>
+      <p class="who">Ask Claude Code, or any agent that speaks MCP, to call, test or load-test an API, and see the result in Lucie.</p>
       <ul>
+        <li>An MCP server, <code>lucie mcp</code>, gives the agent every command as a tool: send a request, build a collection, switch environments, run a test suite. Deleting and load tests wait until you say yes.</li>
         <li>Three skills teach the agent to set up requests and environments, write and run API tests, and run a load test through the <code>lucie</code> command, with JSON output it can read.</li>
       </ul>
     </li>
@@ -283,7 +285,7 @@
     </li>
     <li>
       <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 4l1.700 4.800L17.500 10.500l-4.800 1.700L11 17l-1.700-4.800L4.500 10.500l4.800-1.700zM18.500 15.500v4M16.500 17.500h4"/></svg></span>
-      <div><strong>Hand it to an AI agent</strong><p>Three skills teach an agent such as Claude Code to set up requests, write and run API tests, and load-test an API in Lucie.</p></div>
+      <div><strong>Hand it to an AI agent</strong><p>An MCP server gives Claude Code, Claude Desktop or your IDE every Lucie command as a tool, and three skills teach the agent how to test and load-test an API with them.</p></div>
     </li>
     <li>
       <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
@@ -298,7 +300,7 @@
   <h2>Without the window</h2>
   <p class="intro">Lucie works from a terminal, a CI job or an AI agent as well, on the same requests and environments you see in the app.</p>
   <div class="terminal">
-    <figure>
+    <figure class="wide">
       <figcaption>From a terminal</figcaption>
 <pre><span class="dim">$ </span>lucie request GET https://api.example.com/users
 <span class="dim">$ </span>lucie run functional Users --data users.csv
@@ -310,8 +312,41 @@
 <pre>/plugin marketplace add phanvanquyen/lucie
 /plugin install lucie@lucie</pre>
     </figure>
+    <figure>
+      <figcaption>As an MCP server, in Claude Code or any MCP client</figcaption>
+<pre><span class="dim">$ </span>claude mcp add lucie -- lucie mcp</pre>
+    </figure>
   </div>
-  <p class="meta"><a href="https://github.com/phanvanquyen/lucie/blob/HEAD/CLI.md"><strong>Every command, with examples</strong></a>. On macOS the app installs the <code>lucie</code> command the first time it opens and asks for your password once; on Windows and Linux the installer does it. A Linux server or CI job needs only the <a href="#install-cli"><code>lucie-cli</code> package</a>.</p>
+  <p class="meta"><a href="https://github.com/phanvanquyen/lucie/blob/HEAD/CLI.md"><strong>Every command, with examples</strong></a>. On macOS the app installs the <code>lucie</code> command the first time it opens and asks for your password once; on Windows and Linux the installer does it. A Linux server or CI job needs only the <a href="#install-cli"><code>lucie-cli</code> package</a>. In an MCP client, each command is a tool named after it (<code>request_send</code> is <code>lucie request send</code>) that returns the same JSON.</p>
+
+  <h2>Built in Rust</h2>
+  <p class="intro">Everything Lucie does, from sending a request to running a load test, is one Rust library. The app, the <code>lucie</code> command and the MCP server all run that same code on the same data, so they never disagree.</p>
+  <ul class="features">
+    <li>
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span>
+      <div><strong>Fast and light</strong><p>Native code with no runtime to start. The window is a Tauri app on the system web view, so the Windows and Linux installers are about 20 MB.</p></div>
+    </li>
+    <li>
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h3l3-9 4 12 3-9h3"/></svg></span>
+      <div><strong>Load tests that keep up</strong><p>Virtual users run on Tokio, the async runtime of Rust, so one laptop can put real load on an API and still measure it.</p></div>
+    </li>
+    <li>
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+      <div><strong>TLS in Rust</strong><p>HTTPS, WebSocket and gRPC go through rustls, with no OpenSSL to install or keep up to date.</p></div>
+    </li>
+    <li>
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 7c0-1.700 3.100-3 7-3s7 1.300 7 3-3.100 3-7 3-7-1.300-7-3zM5 7v10c0 1.700 3.100 3 7 3s7-1.300 7-3V7"/></svg></span>
+      <div><strong>One SQLite file</strong><p>Collections, environments, cookies and history live in a single SQLite file in a folder you choose.</p></div>
+    </li>
+    <li>
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg></span>
+      <div><strong>Scripts in a sandbox</strong><p>Request scripts run in Boa, a JavaScript engine written in Rust, with no access to your files or network.</p></div>
+    </li>
+    <li>
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 10l2.500 2L8 14M13 14h3.500"/></svg></span>
+      <div><strong>One file on a server</strong><p><code>lucie-cli</code> is statically linked: one file that runs on any 64-bit Linux, Alpine included, with nothing else to install.</p></div>
+    </li>
+  </ul>
 
   <section class="paper dog" style="margin-top: 56px">
     <img class="mascot" src="img/mascot.jpg" width="485" height="685" loading="lazy" alt="The Lucie dog, a fluffy cream-white dog, sitting and smiling">

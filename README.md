@@ -5,8 +5,8 @@
 <h1 align="center">Lucie</h1>
 
 <p align="center">
-  A desktop API client for macOS, Windows and Linux. Your requests, environments and history stay on your computer,<br>
-  with no account and no sync.
+  A desktop API client for macOS, Windows and Linux, built in Rust. Your requests, environments and history stay on<br>
+  your computer, with no account and no sync.
 </p>
 
 <p align="center">
@@ -33,6 +33,7 @@
 - Imports cURL commands, Postman collections and OpenAPI or Swagger specs, and exports cURL and Postman collections.
 - Sends through an HTTP, HTTPS or SOCKS5 proxy, with client certificates and your own CA for the hosts that need them.
 - Has a command, `lucie`, that sends, organises, imports, exports and runs from a terminal on the same data as the app, with JSON output and exit codes for scripts and CI. Every command is in [CLI.md](CLI.md).
+- Serves every command to an AI agent as an MCP server, `lucie mcp`.
 
 ## Who it is for
 
@@ -42,7 +43,7 @@ Lucie is made first for **backend developers** and **QA and testers** who work w
 - **QA and testers**: write checks on a request, run a collection once per row of a CSV or Excel file, keep the results as CSV or JSON, and load-test before a release.
 - **DevOps and CI**: install `lucie-cli` on a Linux server or runner and fail a job when an API test does not pass.
 - **Teams that keep data in house**: no account and no sync, with proxies, client certificates and your own CA for internal APIs.
-- **People who work with an AI agent**: skills that let Claude Code call, test and load-test an API through Lucie.
+- **People who work with an AI agent**: an MCP server and skills that let Claude Code, or any MCP client, call, test and load-test an API through Lucie.
 
 ## Use it from an AI agent
 
@@ -52,6 +53,29 @@ The `lucie` command works on the same data as the app, and Lucie comes with a se
 /plugin marketplace add phanvanquyen/lucie
 /plugin install lucie@lucie
 ```
+
+Lucie is also an MCP server: `lucie mcp` gives any MCP client (Claude Code, Claude Desktop, an IDE) every command as a tool, named after it (`request_send` is `lucie request send`) and returning the same JSON. Deleting and load tests refuse until the agent passes `yes: true`. In Claude Code:
+
+```bash
+claude mcp add lucie -- lucie mcp
+```
+
+In the configuration file of another client:
+
+```json
+{ "mcpServers": { "lucie": { "command": "lucie", "args": ["mcp"] } } }
+```
+
+## Built in Rust
+
+Everything Lucie does is one Rust library. The app, the `lucie` command and the MCP server run the same code on the same data.
+
+- **Native and small**: no runtime to start. The window is a [Tauri](https://tauri.app) app on the system web view, so the Windows and Linux installers are about 20 MB.
+- **Load tests on Tokio**: virtual users run on the async runtime of Rust, so one computer can put real load on an API and still measure it.
+- **TLS in Rust**: HTTPS, WebSocket and gRPC go through rustls, with no OpenSSL to install.
+- **One SQLite file** holds collections, environments, cookies and history, in a folder you choose.
+- **Scripts in a sandbox**: request scripts run in [Boa](https://boajs.dev), a JavaScript engine written in Rust, with no access to your files or network.
+- **One file on a server**: `lucie-cli` is statically linked and runs on any 64-bit Linux, Alpine included.
 
 ## Install
 

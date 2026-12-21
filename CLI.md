@@ -19,6 +19,7 @@ This page lists every command with its main options. `lucie <command> --help` pr
 - [Import and export](#import-and-export)
 - [Runs: API tests and load tests](#runs-api-tests-and-load-tests)
 - [WebSocket](#websocket)
+- [MCP server for AI agents](#mcp-server-for-ai-agents)
 - [Recipes](#recipes)
 
 ## Install
@@ -138,6 +139,7 @@ The method is written in capitals. The call is sent exactly as the app sends it:
 | `--verbose` | Also print the request line and the headers to standard error. |
 | `--proxy`, `--proxy-user`, `--noproxy` | Send through this proxy (http, https or socks5) for this call only. |
 | `--cert`, `--key`, `--cacert` | Client certificate, its key, and extra CA certificates, in PEM, for this call only. |
+| `--insecure` | Do not verify the server certificate (self-signed or internal certificates), for this call only. |
 
 The response body goes to standard output byte for byte; the status line, warnings and check results go to standard error. So `lucie request GET <url> | jq .` works. With `--output json`, standard output is one document with the call as sent, the response, the timing, the checks and `passed`.
 
@@ -279,6 +281,16 @@ echo 'ping' | lucie ws ws://localhost:8080 --stdin --duration 2000
 ```
 
 `lucie ws <url>` opens a connection, sends the `--message` values (and each line of standard input with `--stdin`), and prints what it receives until `--count` messages, `--duration` milliseconds, the server closes, or Ctrl+C. Also `--header`, `--subprotocol`, `--insecure`, and the proxy and certificate options of `request`.
+
+## MCP server for AI agents
+
+```bash
+claude mcp add lucie -- lucie mcp
+```
+
+`lucie mcp` serves every command to an AI agent as a tool of an MCP server (Model Context Protocol) over standard input and output. Add it to any MCP client as the command `lucie` with the argument `mcp`; the client starts it and talks to it.
+
+Each command is a tool named after it: `request_send` is `lucie request send`, `request_draft` is `lucie request <METHOD> <url>`. The arguments and options of the command are the parameters of the tool, with `-` written `_`. A tool runs exactly as the command with `--output json` and returns the same JSON document, with `exitCode` added. Where a command reads `-` from standard input, the tool takes the content in its `stdin` parameter. Commands that need `--yes` take `yes: true`, and refuse without it.
 
 ## Recipes
 
