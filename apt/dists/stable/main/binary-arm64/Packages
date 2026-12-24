@@ -4,15 +4,15 @@ Section: utils
 Installed-Size: 31020
 Maintainer: quyenpv
 Architecture: arm64
-Version: 1.4.0
+Version: 1.4.1
 Depends: ca-certificates
 Conflicts: lucie
-Filename: pool/main/l/lucie-cli/lucie-cli_1.4.0_arm64.deb
-Size: 8318448
-MD5sum: c13985a4ebe0b0444d2c4edf2e128a1e
-SHA1: f0e72a26b8930a4dd8d196171b0064ed1cd6fa6d
-SHA256: 235f89d07f4649a2fea8cd9b97db1ccd73052e4a978b57a6cf5165c893036953
-SHA512: f12505cc1ec7139b1548685c3b249371aa2e03c8ac5f27e2ce02ae16450c012c521b2f96066c5175e55f709a464e75365ee4a06ea967a001339fbfe54f1ad8f4
+Filename: pool/main/l/lucie-cli/lucie-cli_1.4.1_arm64.deb
+Size: 8293316
+MD5sum: 0e06f84cabfd41d139d056861a8dda71
+SHA1: 2da4b41cbd860e0ed1812ffd0d42eea23e32a590
+SHA256: e229ce993c58b883045db651d097b61e6106ad7ca9535b51c12b61c785c1e849
+SHA512: 6131eac74532db5fcbe41ebe29dc4b01808e7e17e7bfe937a7f9740984bb050d74edf28aaac561027a45344fbcc3efb433b115d4c66645c881e52994183ebbfc
 Description: Lucie API client, command line only
  The lucie command without the desktop app, for servers, CI and containers.
  It is one statically linked file and needs no graphical libraries.

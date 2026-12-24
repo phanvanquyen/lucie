@@ -1,16 +1,16 @@
 Package: lucie
 Priority: optional
-Installed-Size: 61626
+Installed-Size: 61373
 Maintainer: quyenpv
 Architecture: amd64
-Version: 1.4.0
+Version: 1.4.1
 Depends: libwebkit2gtk-4.1-0, libgtk-3-0
-Filename: pool/main/l/lucie/Lucie_1.4.0_amd64.deb
-Size: 20473304
-MD5sum: c488bbab828210e03e0f57873f35797a
-SHA1: f7ef88b0812621ab9b5923ff4e5492b66c536b16
-SHA256: 7f944902a28abdc39cb864ef09d2c12d8bed7e9f39866d0c4a15450da9f0944e
-SHA512: f77db3dce988322cdaf09ccd0962fb6b47b84aeaabd9dc5a747e5e29fa48b4e6099bb826f8e9b9f8dd14b1395b56668ba16ee1cf526e642a67ecea4b7f47e050
+Filename: pool/main/l/lucie/Lucie_1.4.1_amd64.deb
+Size: 20291890
+MD5sum: 9e6c25768d82f3ed3ff926f6bf1c8dc0
+SHA1: a1a7c7a79877ee413a93c4eb2d10bc80b8ff0609
+SHA256: 06b44b4a3e50643ec7859cf63418efa27df253093c1cedd427271e83dd052b32
+SHA512: 039afa655583fad958f33f52dcf052b96bb168380a8a45bd1b5f3e008a4f43adf0c740519cb7497d7767a9a88e9c18c2b7a45522740d2666f0013df7505ffa09
 Description: Lucie API client
  (none)
 
@@ -20,15 +20,15 @@ Section: utils
 Installed-Size: 38124
 Maintainer: quyenpv
 Architecture: amd64
-Version: 1.4.0
+Version: 1.4.1
 Depends: ca-certificates
 Conflicts: lucie
-Filename: pool/main/l/lucie-cli/lucie-cli_1.4.0_amd64.deb
-Size: 9713696
-MD5sum: 9950d5b81621cf7e67c091b35402ef4d
-SHA1: 13b03cc594a64a3ff07a727ffdb759e2a4612468
-SHA256: 5a2611d1508f6ff096d1bb6fc363c16b410495fc86564b7d83167af319743a9d
-SHA512: cdbf024a1a2175fa70b023fed21099771cfbdaa0af824d9b56ae68bb46d7bffbfbc405fdeec60ad09dc7cc553f47efb4309c8d5e6b817b28db9b2c64c4916e58
+Filename: pool/main/l/lucie-cli/lucie-cli_1.4.1_amd64.deb
+Size: 9698548
+MD5sum: acf93bb96c80db9bfe50ef80559075de
+SHA1: d0ad1655075472f1c69ea9b53455cd1f3ca77cc9
+SHA256: 12e16269fce501b079414588106d55e12d3d6e1989a6c2aafdef55984b7ea33b
+SHA512: f8d5fb75c1879769f0dc49d3cf13338627e8b2073dfc7f985db5e4f85b2cd2d6dbe91d72e9deee9891a5a9a6028f5e7bd12a6839b9555365b3a8d5ac6c72f598
 Description: Lucie API client, command line only
  The lucie command without the desktop app, for servers, CI and containers.
  It is one statically linked file and needs no graphical libraries.
